@@ -1,0 +1,10 @@
+.venv*/
+__pycache__/
+*.py[cod]
+.env
+GATES.md
+
+# Local compatibility copies and model backups
+/columns.pkl
+/lr_heart_unscaled.pkl
+/models/archive/logistic_regression_unscaled_backup.pkl

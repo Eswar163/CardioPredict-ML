@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore a heart disease logistic regression model with a clinical profile.">
+  <meta name="robots" content="noindex">
+  <title>CardioPredict-ML | Heart disease prediction</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <a class="skip" href="#profile">Skip to input form</a>
+  <header class="topbar">
+    <div class="wrap masthead">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">♥</span> CardioPredict-ML</div>
+      <span class="caption model-tag"><span aria-hidden="true"></span> Logistic regression</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="intro">
+      <h1>Heart disease prediction</h1>
+      <p>Enter a profile to see how the model estimates the likelihood of heart disease.</p>
+    </section>
+    <div class="layout">
+      <form id="profile" class="card form-card">
+        <div class="card-head">
+          <h2>Profile inputs</h2>
+          <button class="sample button-sm" type="button" id="sample">Load sample</button>
+        </div>
+        {% for heading, fields in groups %}
+        <fieldset>
+          <legend>{{ heading }}</legend>
+          <div class="fields">
+            {% for field in fields %}
+            <label for="{{ field[0] }}">
+              <span>{{ field[1] }}</span>
+              {% if field[2] is mapping %}
+              <select name="{{ field[0] }}" id="{{ field[0] }}" required>
+                <option value="" disabled selected>Select an option</option>
+                {% for value, label in field[2].items() %}
+                <option value="{{ value }}">{{ label }}</option>
+                {% endfor %}
+              </select>
+              {% else %}
+              <span class="number-field">
+                <input type="number" name="{{ field[0] }}" id="{{ field[0] }}"
+                  min="{{ field[3] }}" max="{{ field[4] }}"
+                  step="{{ 'any' if field[5] != 1 else 1 }}"
+                  aria-describedby="{{ field[0] }}-unit" required>
+                <span class="unit caption" id="{{ field[0] }}-unit">{{ field[2] }}</span>
+              </span>
+              {% endif %}
+            </label>
+            {% endfor %}
+          </div>
+        </fieldset>
+        {% endfor %}
+        <p id="error" class="error" role="alert" hidden></p>
+        <div class="actions">
+          <button class="primary" type="submit">Run prediction <span aria-hidden="true">↗</span></button>
+          <button class="sample button-sm" type="reset">Clear form</button>
+        </div>
+      </form>
+      <aside aria-labelledby="result-heading">
+        <div class="result-card">
+          <h2 id="result-heading">Model result</h2>
+          <canvas class="trace" id="trace" width="640" height="180" aria-hidden="true"></canvas>
+          <div class="result-body" id="result" aria-live="polite" aria-atomic="true">
+            <p id="score" class="score" hidden></p>
+            <p id="status" class="result-status">Awaiting a profile</p>
+            <p id="detail" class="caption">Complete the form or load a sample to run your first prediction.</p>
+          </div>
+        </div>
+        <p class="caption context"><strong>For educational use.</strong> The model score is a dataset-based estimate. A clinician can assess individual health concerns.</p>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
