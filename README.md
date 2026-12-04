@@ -31,4 +31,4 @@ py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe app.py
 ```
 
-Open [CardioPredict-ML](http://127.0.0.1:5000/), select **Load sample**, then select **Run prediction**.
+Once Flask starts, open the address shown in your terminal. Select **Load sample**, then **Run prediction**.
