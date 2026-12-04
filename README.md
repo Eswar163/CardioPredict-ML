@@ -6,8 +6,6 @@ CardioPredict-ML estimates the likelihood of heart disease from 11 profile input
 
 ![CardioPredict-ML desktop form showing a sample prediction](docs/screenshots/desktop.png)
 
-![CardioPredict-ML prediction panel on mobile](docs/screenshots/mobile-result.png)
-
 ## Model results
 
 The model achieved **89.13% accuracy**, correctly classifying **164 of 184** profiles in the held-out test set. The dataset was split 80/20 using a stratified split with random seed 42.
