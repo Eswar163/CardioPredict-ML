@@ -2,17 +2,9 @@
 
 I built a Flask app that estimates the likelihood of heart disease from 11 profile inputs. The backend uses logistic regression with one-hot encoding for categorical features. Numeric features stay in their original units.
 
-## Run locally
+![CardioPredict-ML desktop form showing a sample prediction](docs/screenshots/desktop.png)
 
-Open PowerShell in the project folder and run:
-
-```powershell
-py -3.13 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe app.py
-```
-
-Open [CardioPredict-ML](http://127.0.0.1:5000/), select **Load sample**, then select **Run prediction**.
+![CardioPredict-ML prediction panel on mobile](docs/screenshots/mobile-result.png)
 
 ## Model results
 
@@ -27,12 +19,14 @@ The model achieved **89.13% accuracy**, correctly classifying **164 of 184** pro
 
 The app is for educational use.
 
-## Frontend screenshots
+## Run locally
 
-**Desktop form and result**
+Open PowerShell in the project folder and run:
 
-![CardioPredict-ML desktop form showing a sample prediction](docs/screenshots/desktop.png)
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe app.py
+```
 
-**Mobile result**
-
-![CardioPredict-ML prediction panel on mobile](docs/screenshots/mobile-result.png)
+Open [CardioPredict-ML](http://127.0.0.1:5000/), select **Load sample**, then select **Run prediction**.
