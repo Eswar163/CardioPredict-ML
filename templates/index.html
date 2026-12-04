@@ -7,6 +7,10 @@
   <meta name="robots" content="noindex">
   <title>CardioPredict-ML | Heart disease prediction</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  {% if browser_prediction %}
+  <script src="{{ url_for('static', filename='model.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='predict.js') }}" defer></script>
+  {% endif %}
   <script src="{{ url_for('static', filename='app.js') }}" defer></script>
 </head>
 <body>

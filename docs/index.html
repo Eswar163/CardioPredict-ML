@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore a heart disease logistic regression model with a clinical profile.">
+  <meta name="robots" content="noindex">
+  <title>CardioPredict-ML | Heart disease prediction</title>
+  <link rel="stylesheet" href="./static/style.css">
+  <script src="./static/model.js" defer></script>
+  <script src="./static/predict.js" defer></script>
+  <script src="./static/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#profile">Skip to input form</a>
+  <header class="topbar">
+    <div class="wrap masthead">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">♥</span> CardioPredict-ML</div>
+      <span class="caption model-tag"><span aria-hidden="true"></span> Logistic regression</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="intro">
+      <h1>Heart disease prediction</h1>
+      <p>Enter a profile to see how the model estimates the likelihood of heart disease.</p>
+    </section>
+    <div class="layout">
+      <form id="profile" class="card form-card">
+        <div class="card-head">
+          <h2>Profile inputs</h2>
+          <button class="sample button-sm" type="button" id="sample">Load sample</button>
+        </div>
+        <fieldset>
+          <legend>Patient details</legend>
+          <div class="fields">
+            <label for="Age">
+              <span>Age</span>
+              <span class="number-field">
+                <input type="number" name="Age" id="Age"
+                  min="1" max="120"
+                  step="1"
+                  aria-describedby="Age-unit" required>
+                <span class="unit caption" id="Age-unit">years</span>
+              </span>
+            </label>
+            <label for="Sex">
+              <span>Sex</span>
+              <select name="Sex" id="Sex" required>
+                <option value="" disabled selected>Select an option</option>
+                <option value="F">Female</option>
+                <option value="M">Male</option>
+              </select>
+            </label>
+            <label for="ChestPainType">
+              <span>Chest pain type</span>
+              <select name="ChestPainType" id="ChestPainType" required>
+                <option value="" disabled selected>Select an option</option>
+                <option value="ATA">Atypical angina</option>
+                <option value="NAP">Non anginal pain</option>
+                <option value="TA">Typical angina</option>
+                <option value="ASY">Asymptomatic</option>
+              </select>
+            </label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Resting measurements</legend>
+          <div class="fields">
+            <label for="RestingBP">
+              <span>Resting blood pressure</span>
+              <span class="number-field">
+                <input type="number" name="RestingBP" id="RestingBP"
+                  min="0" max="300"
+                  step="1"
+                  aria-describedby="RestingBP-unit" required>
+                <span class="unit caption" id="RestingBP-unit">mmHg</span>
+              </span>
+            </label>
+            <label for="Cholesterol">
+              <span>Cholesterol</span>
+              <span class="number-field">
+                <input type="number" name="Cholesterol" id="Cholesterol"
+                  min="0" max="1500"
+                  step="1"
+                  aria-describedby="Cholesterol-unit" required>
+                <span class="unit caption" id="Cholesterol-unit">mg/dL</span>
+              </span>
+            </label>
+            <label for="FastingBS">
+              <span>Fasting blood sugar above 120 mg/dL</span>
+              <select name="FastingBS" id="FastingBS" required>
+                <option value="" disabled selected>Select an option</option>
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+              </select>
+            </label>
+            <label for="RestingECG">
+              <span>Resting ECG</span>
+              <select name="RestingECG" id="RestingECG" required>
+                <option value="" disabled selected>Select an option</option>
+                <option value="Normal">Normal</option>
+                <option value="ST">ST–T abnormality</option>
+                <option value="LVH">LV hypertrophy</option>
+              </select>
+            </label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Exercise measurements</legend>
+          <div class="fields">
+            <label for="MaxHR">
+              <span>Maximum heart rate</span>
+              <span class="number-field">
+                <input type="number" name="MaxHR" id="MaxHR"
+                  min="1" max="300"
+                  step="1"
+                  aria-describedby="MaxHR-unit" required>
+                <span class="unit caption" id="MaxHR-unit">bpm</span>
+              </span>
+            </label>
+            <label for="ExerciseAngina">
+              <span>Exercise induced angina</span>
+              <select name="ExerciseAngina" id="ExerciseAngina" required>
+                <option value="" disabled selected>Select an option</option>
+                <option value="N">No</option>
+                <option value="Y">Yes</option>
+              </select>
+            </label>
+            <label for="Oldpeak">
+              <span>Oldpeak</span>
+              <span class="number-field">
+                <input type="number" name="Oldpeak" id="Oldpeak"
+                  min="-10" max="20"
+                  step="any"
+                  aria-describedby="Oldpeak-unit" required>
+                <span class="unit caption" id="Oldpeak-unit">ST depression</span>
+              </span>
+            </label>
+            <label for="ST_Slope">
+              <span>ST slope</span>
+              <select name="ST_Slope" id="ST_Slope" required>
+                <option value="" disabled selected>Select an option</option>
+                <option value="Up">Upsloping</option>
+                <option value="Flat">Flat</option>
+                <option value="Down">Downsloping</option>
+              </select>
+            </label>
+          </div>
+        </fieldset>
+        <p id="error" class="error" role="alert" hidden></p>
+        <div class="actions">
+          <button class="primary" type="submit">Run prediction <span aria-hidden="true">↗</span></button>
+          <button class="sample button-sm" type="reset">Clear form</button>
+        </div>
+      </form>
+      <aside aria-labelledby="result-heading">
+        <div class="result-card">
+          <h2 id="result-heading">Model result</h2>
+          <canvas class="trace" id="trace" width="640" height="180" aria-hidden="true"></canvas>
+          <div class="result-body" id="result" aria-live="polite" aria-atomic="true">
+            <p id="score" class="score" hidden></p>
+            <p id="status" class="result-status">Awaiting a profile</p>
+            <p id="detail" class="caption">Complete the form or load a sample to run your first prediction.</p>
+          </div>
+        </div>
+        <p class="caption context"><strong>For educational use.</strong> The model score is a dataset-based estimate. A clinician can assess individual health concerns.</p>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

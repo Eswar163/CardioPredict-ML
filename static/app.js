@@ -5,6 +5,17 @@ const detail = document.querySelector("#detail");
 const error = document.querySelector("#error");
 const controls = [...form.querySelectorAll("button")];
 
+async function predictOnServer(profile) {
+  const response = await fetch("/predict", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(profile),
+  });
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error || "Prediction failed. Try again.");
+  return result;
+}
+
 function clearResult() {
   score.hidden = true;
   error.hidden = true;
@@ -36,13 +47,7 @@ form.addEventListener("submit", async (event) => {
   const inputs = [...form.querySelectorAll("input, select"), ...controls];
   inputs.forEach((input) => { input.disabled = true; });
   try {
-    const response = await fetch("/predict", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(profile),
-    });
-    const result = await response.json();
-    if (!response.ok) throw new Error(result.error || "Prediction failed. Try again.");
+    const result = typeof predictInBrowser === "function" ? predictInBrowser(profile) : await predictOnServer(profile);
     score.textContent = new Intl.NumberFormat(undefined, {
       style: "percent", maximumFractionDigits: 1,
     }).format(result.score);
