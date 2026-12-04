@@ -2,7 +2,7 @@
 
 CardioPredict-ML estimates the likelihood of heart disease from 11 profile inputs. I trained a logistic regression model in Python using one-hot encoding for categorical features and the original units for numeric features. The live demo runs predictions in the browser.
 
-[Open the live demo on GitHub Pages](https://eswar163.github.io/CardioPredict-ML/)
+[Visit the deployed website](https://eswar163.github.io/CardioPredict-ML/)
 
 ![CardioPredict-ML desktop form showing a sample prediction](docs/screenshots/desktop.png)
 
